@@ -13,9 +13,16 @@ docker-standard() {
 
 kubernetes() {
   echo "$(TZ=Asia/Tokyo date -Iseconds) === [ Kubernetes ] ==="
+  timeout 2 kubectl get namespace
   cd $HOME/_/cloud/k8s/
   . configure
   updateTLSSecret
+}
+
+docker-edge() {
+  echo "$(TZ=Asia/Tokyo date -Iseconds) === [ Edge Security Agent ] ==="
+  scp /home/docker/partner/tls.zip os:/home/docker/partner
+  ssh os 'cd /home/docker/partner && unzip -o tls.zip && docker restart edge-unified-gateway'
 }
 
 run-cron() {
@@ -30,7 +37,7 @@ run-cron() {
     ls -l $FILE
     cp $FILE /home/docker/partner/tls.zip
 
-    docker-standard || kubernetes
+    docker-standard || kubernetes || docker-edge || echo "$(TZ=Asia/Tokyo date -Iseconds) [WARN] can not update target"
     echo
     echo "$(TZ=Asia/Tokyo date -Iseconds) === [ Finish ] ==="
   } 2>&1 | tee -a $LOG_FILE
