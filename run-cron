@@ -37,7 +37,8 @@ run-cron() {
     ls -l $FILE
     cp $FILE /home/docker/partner/tls.zip
 
-    docker-standard || kubernetes || docker-edge || echo "$(TZ=Asia/Tokyo date -Iseconds) [WARN] can not update target"
+    docker-standard || kubernetes || echo "$(TZ=Asia/Tokyo date -Iseconds) [WARN] can not update container"
+    docker-edge || echo "$(TZ=Asia/Tokyo date -Iseconds) [WARN] can not update remote target"
     echo
     echo "$(TZ=Asia/Tokyo date -Iseconds) === [ Finish ] ==="
   } 2>&1 | tee -a $LOG_FILE
@@ -46,7 +47,8 @@ run-cron() {
 }
 
 main() {
-  run-cron
+  echo "$(TZ=Asia/Tokyo date -Iseconds) === [ Start ] ==="
+  time run-cron
 }
 
 main
