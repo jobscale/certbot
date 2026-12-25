@@ -22,7 +22,7 @@ kubernetes() {
 docker-edge() {
   echo "$(TZ=Asia/Tokyo date -Iseconds) === [ Edge Security Agent ] ==="
   scp /home/docker/partner/tls.zip os:/home/docker/partner
-  ssh os 'cd /home/docker/partner && unzip -o tls.zip && docker restart edge-unified-gateway'
+  ssh os -t 'cd /home/docker/partner && unzip -o tls.zip && docker restart edge-unified-gateway'
 }
 
 run-cron() {
